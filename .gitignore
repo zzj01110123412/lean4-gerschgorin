@@ -1,0 +1,40 @@
+# Lean toolchain, Lake dependencies and build products
+.tools/
+.lake/
+.elan/
+build/
+*.olean
+*.olean.*
+*.ilean
+*.ir
+*.trace
+*.o
+*.a
+*.so
+*.dylib
+*.dll
+*.exe
+
+# Editors, local configuration and credentials
+.vscode/
+.idea/
+.DS_Store
+.env
+.env.*
+.envrc
+*.local
+*.pem
+*.key
+
+# Caches, temporary files and archives
+.cache/
+__pycache__/
+tmp/
+*.tmp
+*.log
+*.swp
+*~
+*.zip
+*.tar
+*.tar.gz
+*.tar.zst
