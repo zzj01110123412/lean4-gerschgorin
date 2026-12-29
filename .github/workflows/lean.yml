@@ -1,0 +1,37 @@
+name: Lean verification
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - name: Install Elan
+        run: |
+          curl -fsSL --retry 3 https://elan.lean-lang.org/elan-init.sh -o "$RUNNER_TEMP/elan-init.sh"
+          sh "$RUNNER_TEMP/elan-init.sh" -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Install pinned Lean and fetch imported Mathlib modules
+        run: |
+          lean --version
+          lake exe cache get $(awk '/^import Mathlib\./ {print $2}' Gerschgorin/*.lean | sort -u)
+      - name: Build all proofs
+        run: lake build
+      - name: Inspect theorem dependencies
+        run: |
+          cat > "$RUNNER_TEMP/Axioms.lean" <<'LEAN'
+          import Gerschgorin
+          #print axioms Gerschgorin.eigenvalue_mem_region
+          #print axioms Gerschgorin.second
+          #print axioms Gerschgorin.second_of_pairwise
+          LEAN
+          lake env lean "$RUNNER_TEMP/Axioms.lean" | tee "$RUNNER_TEMP/axioms.txt"
+          ! grep -F 'sorryAx' "$RUNNER_TEMP/axioms.txt"
+        shell: bash
