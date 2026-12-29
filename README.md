@@ -41,7 +41,7 @@ U_S\cap U_{I\setminus S}=\varnothing
 \sum_{\lambda\in\sigma(A)\cap U_S}m_A(\lambda)=k.
 $$
 
-Discs within either group may overlap. For example, the first two discs of $\operatorname{diag}(2,2,7)$ coincide at the point $2$. Their union contains one distinct eigenvalue with multiplicity two. The count is therefore two. If discs from opposite groups touch, their common boundary point violates the separation hypothesis.
+Discs within either group may overlap. For example, the first two discs of `diag(2, 2, 7)` coincide at the point $2$. Their union contains one distinct eigenvalue with multiplicity two. The count is therefore two. If discs from opposite groups touch, their common boundary point violates the separation hypothesis.
 
 ## Proof Strategy
 
